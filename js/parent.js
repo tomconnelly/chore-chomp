@@ -30,8 +30,10 @@ function pickFile() {
 let failedAttempts = 0;
 let lockedUntil = 0;
 
-export function unlockParent(onSuccess, { title = 'Parent PIN', subtitle = 'Grown-ups only!' } = {}) {
-  if (app.parentUnlocked) {
+// once: check the PIN for a single action (e.g. a retry in a game) without
+// leaving parent mode unlocked.
+export function unlockParent(onSuccess, { title = 'Parent PIN', subtitle = 'Grown-ups only!', once = false } = {}) {
+  if (app.parentUnlocked && !once) {
     onSuccess();
     return;
   }
@@ -51,7 +53,7 @@ export function unlockParent(onSuccess, { title = 'Parent PIN', subtitle = 'Grow
     }
     if (await checkPin(app.state.pin, pin)) {
       failedAttempts = 0;
-      app.parentUnlocked = true;
+      if (!once) app.parentUnlocked = true;
       closeSheet();
       onSuccess();
       return true;
@@ -414,6 +416,7 @@ function undoNote(t) {
   }
   if (t.type === 'credit') return ' The chore will no longer be owed.';
   if (t.type === 'purchase') return ' The money goes back into her balance.';
+  if (t.type === 'boost') return ' This takes back everything she earned in that Boost Game.';
   return '';
 }
 

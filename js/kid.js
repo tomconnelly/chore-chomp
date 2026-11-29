@@ -164,7 +164,7 @@ function dayHeading(key) {
 }
 
 registerScreen('history', (root) => {
-  const list = activeTx(app.state).slice().sort((a, b) => b.at.localeCompare(a.at));
+  const list = activeTx(app.state).filter((t) => t.amount || t.tokens).sort((a, b) => b.at.localeCompare(a.at));
   let html = '';
   let currentDay = null;
   for (const t of list) {

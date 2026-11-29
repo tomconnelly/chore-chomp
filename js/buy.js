@@ -2,12 +2,14 @@
 import { app, registerScreen, go, commit } from './core.js';
 import {
   balance, formatMoney, parseMoney, purchase, purchaseOptions, borrowableChores, borrowAmount, borrow,
-  owedCredits, MAX_OWED, savePlan,
+  owedCredits, MAX_OWED, savePlan, startBoost, payBoost, BOOST_LIMIT, uid,
 } from './store.js';
+import { realWorldQuestion } from './questions.js';
+import { startGame } from './game.js';
 import { mascotSVG } from './mascot.js';
 import { sound, haptic } from './fx.js';
 import { esc, openSheet, closeSheet, numPadHTML, bindNumPad, toast } from './ui.js';
-import { celebrate, comingSoon } from './celebrate.js';
+import { celebrate } from './celebrate.js';
 
 const THINGS = [
   { emoji: '🍭', label: 'a treat' },
@@ -126,11 +128,51 @@ registerScreen('buy-options', (root) => {
         onClose: () => go('home', { fromBalance: before }),
       });
     },
-    boost: () => comingSoon('The Boost Game is coming in the next update!'),
+    boost: playBoost,
     borrow: () => go('buy-borrow'),
     save: () => go('buy-save'),
   };
 });
+
+// ---------- boost game ----------
+
+function boostProgress() {
+  const filled = Math.round(session.boostEarned / 100);
+  const slots = Array.from({ length: BOOST_LIMIT / 100 }, (_, i) => `<span class="coin ${i < filled ? 'on' : ''}">$1</span>`).join('');
+  const short = purchaseOptions(app.state, session.price, session.boostEarned).short;
+  return `<div class="coins">${slots}</div><small>${short ? `Need ${formatMoney(short)} more` : 'Enough! 🎉'}</small>`;
+}
+
+function playBoost() {
+  const s = app.state;
+  const sessionId = uid();
+  const tx = startBoost(s, sessionId);
+  commit();
+  sound('tap');
+  startGame({
+    game: 'boost',
+    sessionId,
+    firstQuestion: realWorldQuestion(session.price, balance(s), session.thing.emoji),
+    rewardText: '+$1',
+    onCorrect: () => {
+      payBoost(s, tx.id, 100);
+      session.boostEarned += 100;
+      commit();
+    },
+    shouldContinue: () => session.boostEarned < BOOST_LIMIT && balance(s) < session.price,
+    progressHTML: boostProgress,
+    quitMessage: () => (tx.amount ? `You keep the ${formatMoney(tx.amount)} you earned.` : ''),
+    onFinish: () => {
+      const enough = balance(s) >= session.price;
+      celebrate({
+        text: enough ? 'You’ve got enough! 🎉' : 'You earned the full $5!',
+        gains: [{ text: `+${formatMoney(tx.amount)}`, kind: 'money' }],
+        onClose: () => go('buy-options'),
+      });
+    },
+    onQuit: () => go('buy-options'),
+  });
+}
 
 // ---------- borrow ----------
 

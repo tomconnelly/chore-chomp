@@ -124,3 +124,22 @@ test('save plan covers the gap using the best chores', () => {
   assert.ok(!S.savePlan(s, 450).some((c) => c.id === 'room'), 'owed chores do not count');
   assert.deepEqual(S.savePlan(s, 0), []);
 });
+
+test('boost session: one transaction that grows, reversible as a whole', () => {
+  const s = setup(300);
+  const tx = S.startBoost(s, 'sess1');
+  assert.equal(S.balance(s), 300);
+  S.payBoost(s, tx.id, 100);
+  S.payBoost(s, tx.id, 100);
+  assert.equal(S.balance(s), 500);
+  assert.equal(s.transactions.filter((t) => t.type === 'boost').length, 1);
+  S.undoTx(s, tx.id);
+  assert.equal(S.balance(s), 300);
+  assert.equal(S.payBoost(s, tx.id, 100), null, 'cannot pay into an undone session');
+});
+
+test('boost is no longer offered once $5 has been earned this purchase', () => {
+  const s = setup(300);
+  assert.equal(S.purchaseOptions(s, 700, 0).canBoost, true);
+  assert.equal(S.purchaseOptions(s, 700, 500).canBoost, false);
+});

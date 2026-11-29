@@ -125,6 +125,19 @@ export function purchase(state, cents, { label = 'Bought something', emoji = 'ðŸ
   return addTx(state, { type: 'purchase', amount: -cents, label, emoji });
 }
 
+// A Boost Game session is one transaction whose amount grows with each right
+// answer, so a parent can reverse the whole session in one go.
+export function startBoost(state, sessionId) {
+  return addTx(state, { type: 'boost', amount: 0, label: 'Boost game', emoji: 'âš¡', sessionId });
+}
+
+export function payBoost(state, txId, cents) {
+  const tx = state.transactions.find((t) => t.id === txId);
+  if (!tx || tx.type !== 'boost' || tx.undoneAt) return null;
+  tx.amount += cents;
+  return tx;
+}
+
 export function shortfall(state, price) {
   return Math.max(0, price - balance(state));
 }
