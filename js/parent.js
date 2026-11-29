@@ -73,7 +73,7 @@ export function unlockParent(onSuccess, { title = 'Parent PIN', subtitle = 'Grow
 async function forgotPin() {
   const ok = await confirmSheet({
     title: 'Forgot the PIN?',
-    body: 'There’s no way to recover it, because it’s never stored. The only option is to <b>erase everything on this phone</b> and set up again. If you have a backup file, you can restore it after choosing a new PIN.',
+    body: 'There’s no way to recover it, because it’s never stored. The only option is to <b>erase everything on this phone</b> and set up again. If you have a backup, choose <b>Set up</b> with a new PIN, then restore it from parent mode → Settings &amp; backup (that keeps your new PIN).',
     yes: 'Erase everything',
     no: 'Cancel',
     danger: true,
@@ -117,6 +117,7 @@ registerScreen('setup', (root, params) => {
         <p class="muted">Let’s get set up. This part is for a grown-up.</p>
         <button class="btn primary wide" data-action="start">Set up</button>
         <button class="btn ghost wide" data-action="restore">Restore from a backup</button>
+        <a class="guide-link" href="guide.html">📖 What is Chore Chomp? Read the parent guide</a>
       </div>`;
     return {
       start: () => go('setup', { step: 'name' }),
@@ -188,6 +189,7 @@ registerScreen('setup', (root, params) => {
       <h1>All set!</h1>
       <p class="muted">I’ve added some sample chores. Tap 🔒 on the main screen to edit them in parent mode.</p>
       <p class="muted small">Tip: in Safari tap Share → <b>Add to Home Screen</b> so it works like an app (and offline).</p>
+      <a class="guide-link" href="guide.html">📖 Read the parent guide: how everything works</a>
       <button class="btn primary wide" data-action="go">Let’s go!</button>
     </div>`;
   return { go: () => go('home') };
@@ -227,6 +229,7 @@ registerScreen('parent', (root) => {
       <button class="menu-item" data-action="nav" data-to="parent-tx"><span>🧾</span>Transactions &amp; undo</button>
       <button class="menu-item" data-action="nav" data-to="parent-stats"><span>📊</span>Maths progress<em>${s.questionLog.length || ''}</em></button>
       <button class="menu-item" data-action="nav" data-to="parent-settings"><span>⚙️</span>Settings &amp; backup</button>
+      <a class="menu-item" href="guide.html"><span>📖</span>Parent guide</a>
     </div>`;
   return {
     lock: () => {

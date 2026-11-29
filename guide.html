@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chore Chomp parent guide</title>
+  <meta name="description" content="What Chore Chomp is for, and how every feature works. A guide for parents.">
+  <meta name="theme-color" content="#14101f">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { -webkit-user-select: text; user-select: text; }
+    .guide { max-width: 680px; margin: 0 auto; padding: calc(var(--safe-t) + 12px) 18px calc(var(--safe-b) + 40px); line-height: 1.55; font-size: 17px; }
+    .guide-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .guide-top a { color: var(--purple-l); text-decoration: none; font-weight: 600; }
+    .hero { text-align: center; margin: 8px 0 24px; }
+    .hero img { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 10px 30px #0008; }
+    .hero h1 { font-size: 34px; margin: 14px 0 4px; }
+    .hero p { color: var(--muted); margin: 0; }
+    .guide h2 { font-size: 24px; margin: 36px 0 10px; padding-top: 8px; scroll-margin-top: 16px; }
+    .guide h2 .n { color: var(--pink-l); margin-right: 6px; }
+    .guide h3 { font-size: 19px; margin: 22px 0 6px; color: var(--blue-l); }
+    .guide p, .guide li { color: #e9e3fb; }
+    .guide ul, .guide ol { padding-left: 22px; margin: 0 0 12px; }
+    .guide li { margin: 4px 0; }
+    .guide b { color: #fff; }
+    .guide p a, .guide li a, .guide td a { color: var(--purple-l); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .toc { background: var(--card); border-radius: var(--radius); padding: 14px 18px; }
+    .toc ol { margin: 0; columns: 2; column-gap: 24px; }
+    .toc a { color: var(--purple-l); text-decoration: none; }
+    @media (max-width: 480px) { .toc ol { columns: 1; } }
+    .callout { background: var(--card); border-radius: 18px; padding: 12px 16px; margin: 14px 0; border-left: 5px solid var(--purple); }
+    .callout.tip { border-left-color: var(--good); }
+    .callout.warn { border-left-color: #ffe08a; }
+    .callout p:last-child { margin-bottom: 0; }
+    .purpose { display: grid; gap: 10px; margin: 14px 0; }
+    .purpose div { display: flex; gap: 12px; background: var(--card); border-radius: 18px; padding: 12px 14px; }
+    .purpose span { font-size: 28px; line-height: 1.2; }
+    .purpose p { margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; background: var(--card); border-radius: 16px; overflow: hidden; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--card2); }
+    tr:last-child td { border-bottom: 0; }
+    .flow { display: grid; gap: 8px; margin: 12px 0; counter-reset: step; }
+    .flow div { background: var(--card); border-radius: 16px; padding: 10px 14px 10px 48px; position: relative; }
+    .flow div::before { counter-increment: step; content: counter(step); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%; background: var(--purple); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    .back-top { display: block; text-align: center; margin-top: 40px; color: var(--purple-l); }
+  </style>
+</head>
+<body>
+<main class="guide">
+  <div class="guide-top">
+    <a href="./">← Back to the app</a>
+    <span class="muted small">Parent guide</span>
+  </div>
+
+  <header class="hero">
+    <img src="icons/icon-192.png" alt="Chompy, the purple Chore Chomp monster">
+    <h1 class="logo">Chore Chomp</h1>
+    <p>A guide for parents: what it’s for, and how it all works.</p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#purpose">What it’s for</a></li>
+      <li><a href="#money">How the money works</a></li>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#chores">Chores &amp; tokens</a></li>
+      <li><a href="#buying">Buying something</a></li>
+      <li><a href="#boost">The Boost Game</a></li>
+      <li><a href="#borrow">Borrowing</a></li>
+      <li><a href="#bonus">The Bonus Round</a></li>
+      <li><a href="#questions">How the maths works</a></li>
+      <li><a href="#parent">Parent mode</a></li>
+      <li><a href="#progress">Maths progress</a></li>
+      <li><a href="#backup">Keeping data safe</a></li>
+      <li><a href="#tips">Tips for parents</a></li>
+      <li><a href="#rules">All the rules at a glance</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="purpose"><span class="n">1</span>What it’s for</h2>
+  <p>Chore Chomp is a pocket-money app for <b>one child, aged about 7–10</b>, used on a parent’s phone. Children do chores to earn money, decide how to spend it, and practise maths in real situations along the way. Chompy, the purple monster, “chomps” each finished chore and cheers them on.</p>
+  <p>It’s built to teach a few things without lecturing:</p>
+  <div class="purpose">
+    <div><span>🧹</span><p><b>Money is earned.</b> Every dollar in the balance comes from a chore your child chose to do.</p></div>
+    <div><span>🛍️</span><p><b>Choices have trade-offs.</b> When something costs more than they have, they choose: earn it now with maths, borrow (at a cost), or save up.</p></div>
+    <div><span>🤝</span><p><b>Borrowing costs more than it gives.</b> Borrowing pays only <em>half</em> a chore now, and the chore is then done later for nothing. Children feel the cost of credit in a small, safe way.</p></div>
+    <div><span>🐷</span><p><b>Waiting is OK.</b> “Save up for it” shows how many chores the item will take, which turns a “no” into a plan.</p></div>
+    <div><span>🧠</span><p><b>Maths is useful.</b> The questions use real money and strategies taught at school (make 10, skip counting, counting up for change). Hints teach the method rather than giving the answer.</p></div>
+    <div><span>💜</span><p><b>Mistakes are safe.</b> No buzzers, no red crosses, no shaming. Chompy gives gentle encouragement and a tip, and there’s always a second try.</p></div>
+  </div>
+  <p>For parents, it’s also a window into how your child is going at maths. It shows which question types they find easy, which they struggle with, and how long they take.</p>
+  <div class="callout">
+    <p><b>Private by design.</b> There are no accounts, no internet connection needed after it’s installed, no ads and no tracking. Everything is stored only on your phone (see <a href="#backup">Keeping data safe</a>).</p>
+  </div>
+
+  <!-- 2 -->
+  <h2 id="money"><span class="n">2</span>How the money works</h2>
+  <p>The balance in Chore Chomp is <b>money you owe your child</b>, a bit like a bank account you look after for them. No real money moves inside the app.</p>
+  <ul>
+    <li><b>Chores</b> add to the balance.</li>
+    <li><b>When they buy something</b> at the shops, you pay for it as normal, and your child records the purchase in the app so it comes off their balance.</li>
+    <li><b>If you hand over real cash</b> (e.g. for a school fair), record it in parent mode under <b>Cash paid out</b> so the balance stays honest.</li>
+    <li><b>Birthday money, gifts or corrections</b> go in with <b>Adjust balance</b>.</li>
+  </ul>
+  <p>All amounts are in Australian dollars.</p>
+
+  <!-- 3 -->
+  <h2 id="start"><span class="n">3</span>Getting started</h2>
+  <div class="flow">
+    <div><b>Open it in Safari</b> on your iPhone, tap <b>Share → Add to Home Screen</b>, then open it from the new icon. Installed this way it works like an app, works offline, and is much less likely to have its data cleared by iOS.</div>
+    <div><b>Enter your child’s first name</b>. Chompy greets them with it.</div>
+    <div><b>Choose a 6-digit parent PIN.</b> It protects parent mode. Easy PINs like 111111 or 123456 aren’t allowed. The PIN is stored scrambled (hashed), so nobody can read it back, including you, so remember it.</div>
+    <div><b>Check the chores.</b> Six sample chores are added to get you started. Tap the small 🔒 at the top right of the main screen, enter your PIN and choose <b>Chores</b> to edit, add or remove them.</div>
+    <div><b>Make your first backup</b> from parent mode → <b>Settings &amp; backup</b> (see <a href="#backup">Keeping data safe</a>).</div>
+  </div>
+  <div class="callout tip"><p><b>Moving phones or reinstalling?</b> On the first screen, choose <b>Restore from a backup</b> instead of Set up.</p></div>
+
+  <!-- 4 -->
+  <h2 id="chores"><span class="n">4</span>Chores &amp; tokens</h2>
+  <p>The main screen shows your child’s name, their balance, their bonus tokens, and the chore list with what each one pays.</p>
+  <ul>
+    <li>Your child taps a chore and answers <b>“Did you finish it?”</b>. The check stops accidental taps.</li>
+    <li>Chompy flies the chore into its mouth, chomps it, dances, and confetti falls. The money is added straight away.</li>
+    <li>Every finished chore also earns <b>1 ⭐ bonus token</b>, used for the <a href="#bonus">Bonus Round</a>. Tokens build up and never expire.</li>
+  </ul>
+  <h3>How often a chore can be done</h3>
+  <p>You set this for each chore:</p>
+  <table>
+    <tr><th>Setting</th><th>Meaning</th></tr>
+    <tr><td>Every day</td><td>Once a day. It greys out (“Back tomorrow”) and resets at midnight.</td></tr>
+    <tr><td>Every week</td><td>Once a week. It resets on Monday.</td></tr>
+    <tr><td>Any time</td><td>As often as it’s done, e.g. unpacking the dishwasher.</td></tr>
+  </table>
+  <div class="callout"><p><b>Chores pay instantly, on trust.</b> If one was ticked off but not really done, undo it in parent mode (see <a href="#parent">Parent mode</a>). That’s also a good moment for a chat.</p></div>
+  <p><b>History</b> (on the main screen) shows your child everything they’ve earned and spent, day by day, in simple terms.</p>
+
+  <!-- 5 -->
+  <h2 id="buying"><span class="n">5</span>Buying something</h2>
+  <div class="flow">
+    <div>Your child taps <b>Buy something</b>, picks what kind of thing it is (treat, toy, book, game…; this is optional) and types the price on a big number pad.</div>
+    <div>A bar shows how much they have compared with the price.</div>
+    <div><b>Enough money?</b> They tap <b>Buy it!</b>, Chompy celebrates, and the price comes off the balance.</div>
+    <div><b>Not enough?</b> They see “You need $X more” and the options below.</div>
+  </div>
+  <table>
+    <tr><th>How short</th><th>Options offered</th></tr>
+    <tr><td>$5 or less</td><td>⚡ <a href="#boost">Boost Game</a> · 🤝 <a href="#borrow">Borrow</a> · 🐷 Save up</td></tr>
+    <tr><td>More than $5</td><td>🤝 Borrow · 🐷 Save up</td></tr>
+  </table>
+  <ul>
+    <li><b>Borrow</b> only appears if borrowing (plus the Boost Game) could actually get them there, so they never borrow and still miss out.</li>
+    <li>Options can be combined. For example, if they’re $6 short they can borrow $1, which brings them within $5, and then play the Boost Game for the rest.</li>
+    <li><b>Save up for it</b> shows the amount still needed and a picture of the chores it would take (“That’s about 4 chores!”), using the best-paying chores first.</li>
+  </ul>
+
+  <!-- 6 -->
+  <h2 id="boost"><span class="n">6</span>The Boost Game</h2>
+  <p>The Boost Game helps a child who is <b>nearly there</b> (no more than $5 short) earn the rest with maths. It’s only available during a purchase.</p>
+  <ul>
+    <li><b>The first question is always the real one:</b> “It costs $11. You have $8. How much more money do you need?” Working out their own shortfall is the most useful money skill of all.</li>
+    <li>After that come maths questions. <b>Each right answer earns $1</b>, up to <b>$5 per purchase</b>. The real-world question counts towards the $5.</li>
+    <li>It stops as soon as they have enough or reach $5. The $1 coins along the top fill up as they go.</li>
+    <li><b>The money they earn stays in their balance</b>, even if they decide not to buy the thing after all. They can stop at any time with ✕.</li>
+    <li>If they’re still short at the end, they’re offered Borrow or Save up.</li>
+  </ul>
+  <p>Each Boost Game is one entry in the transactions list, so you can undo a whole session in one go.</p>
+
+  <!-- 7 -->
+  <h2 id="borrow"><span class="n">7</span>Borrowing (credit)</h2>
+  <p>Borrowing lets a child get money now against a chore they’ll do later, and shows them why credit costs more than it’s worth.</p>
+  <ul>
+    <li>They pick a chore and get <b>half its pay now</b>. A $2 chore gives $1.</li>
+    <li>That chore becomes <b>owed</b>: it shows with a pink border and “Borrowed: no pay this time”.</li>
+    <li>When they next do an owed chore, they get <b>no money</b> for it (Chompy says “You paid back your chore!”). It still earns a ⭐ token. After that it pays normally again.</li>
+    <li>They can owe at most <b>2 chores at a time</b>, and only one borrow per chore. Chores that pay nothing can’t be borrowed against.</li>
+  </ul>
+  <div class="callout tip"><p><b>Talking point:</b> “You got $1, but you did a $2 chore for it. Was it worth it?” The screen says it kindly: <i>“Borrowing costs you half!”</i></p></div>
+  <p>To cancel a debt, undo the borrow in parent mode. Deleting an owed chore also cancels the debt, and your child keeps the borrowed money.</p>
+
+  <!-- 8 -->
+  <h2 id="bonus"><span class="n">8</span>The Bonus Round</h2>
+  <p>The Bonus Round is maths practice for fun, any time, paid for with tokens from chores.</p>
+  <ul>
+    <li>It costs <b>1 ⭐ token</b> and has <b>10 questions</b>.</li>
+    <li>Each right answer wins <b>10c</b>, up to <b>$1 a round</b>. The dots along the top show right answers in gold.</li>
+    <li>At the end Chompy celebrates the score (“Perfect round! 🏆” for 10 out of 10).</li>
+    <li>If they stop early, they keep what they’ve won, but the token is used up.</li>
+  </ul>
+  <p>The rewards are deliberately small. The Bonus Round is about practice and fun, not earning, so chores stay the main way to earn money.</p>
+
+  <!-- 9 -->
+  <h2 id="questions"><span class="n">9</span>How the maths works</h2>
+  <h3>Question types</h3>
+  <table>
+    <tr><th>Type</th><th>What it covers</th><th>Hint strategy</th></tr>
+    <tr><td>Adding &amp; taking away</td><td>Always crosses a ten, e.g. 9 + 7, 15 − 8, 27 + 6, 62 − 27</td><td><b>Make 10:</b> 9 + 1 = 10, then 10 + 6 = ?</td></tr>
+    <tr><td>Times tables</td><td>Starts with 2s, 5s and 10s, then 3s and 4s, then 6s, 7s, 8s and 9s</td><td><b>Skip counting:</b> 4, 8, 12, … (counting in the easier number)</td></tr>
+    <tr><td>Money</td><td>Change, totals and “how much more”, starting with whole dollars, then 50c, 10c and 5c amounts</td><td><b>Count up:</b> $3.50 → $4 is 50c, $4 → $5 is $1…</td></tr>
+  </table>
+  <p>Hints never give the answer. They walk through the method and leave the last step to your child. Word problems have a 🔊 button that reads them aloud.</p>
+
+  <h3>Difficulty adjusts itself</h3>
+  <p>Each type has its own level. After <b>3 right in a row on the first try without a hint</b>, that type goes up a level (with a little fanfare). After <b>2 missed questions in a row</b>, it goes down one. Being strong at times tables doesn’t make the money questions harder.</p>
+
+  <h3>The timer</h3>
+  <p>Each question has a friendly <b>60-second timer</b>: a cookie 🍪 inside a ring that slowly empties and turns pink near the end. Typing on a phone is slow for young children, so <b>the timer stops for good as soon as they type their first digit</b>. It’s there to keep things moving, not to rush them.</p>
+
+  <h3>Wrong answers and second tries</h3>
+  <ol>
+    <li><b>Wrong, or time ran out:</b> Chompy says something encouraging, the hint opens automatically, and they get the <b>same question once more</b>.</li>
+    <li><b>Missed again:</b> “Tricky one!” No money for that question, and they move on. The answer is shown briefly so they learn it.</li>
+  </ol>
+  <h3>The hidden grown-up button</h3>
+  <p>In both games there’s a faint 🔒 at the top right. After your PIN, you can:</p>
+  <ul>
+    <li><b>Let them try again</b> on a question they’ve just missed twice. This is useful if they mistyped, or understood it once you explained it.</li>
+    <li><b>End the game.</b></li>
+  </ul>
+  <p>Entering the PIN here doesn’t leave parent mode open.</p>
+
+  <!-- 10 -->
+  <h2 id="parent"><span class="n">10</span>Parent mode</h2>
+  <p>To open parent mode, tap the faint 🔒 at the top right of the main screen and enter your PIN. It locks again when you tap <b>Done</b>, or as soon as you switch apps or lock the phone, so it’s safe to hand the phone back.</p>
+  <table>
+    <tr><th>Section</th><th>What you can do</th></tr>
+    <tr><td>🧹 Chores</td><td>Add, edit, delete and reorder chores. Set each one’s picture, name, pay and how often it can be done.</td></tr>
+    <tr><td>➕ Adjust balance</td><td>Add or take money with a note, e.g. birthday money, or a correction.</td></tr>
+    <tr><td>💵 Cash paid out</td><td>Record real cash you’ve handed over, so it comes off the balance.</td></tr>
+    <tr><td>🧾 Transactions &amp; undo</td><td>Everything that has happened, newest first. Any entry can be undone. Undone entries stay visible but crossed out.</td></tr>
+    <tr><td>📊 Maths progress</td><td>Stats, strengths and weaknesses, the full question log, and CSV export (see <a href="#progress">Maths progress</a>).</td></tr>
+    <tr><td>⚙️ Settings &amp; backup</td><td>Child’s name, sound, change PIN, back up and restore, erase everything.</td></tr>
+  </table>
+  <h3>What “Undo” does</h3>
+  <table>
+    <tr><th>Undo a…</th><th>Effect</th></tr>
+    <tr><td>Chore</td><td>Takes the money and the token back. If the token was already spent, only the money comes back.</td></tr>
+    <tr><td>Paid-back chore</td><td>The chore becomes owed again.</td></tr>
+    <tr><td>Purchase</td><td>Refunds the price into the balance.</td></tr>
+    <tr><td>Borrow</td><td>Takes the borrowed money back and cancels the debt. If the chore was already done for free, use Adjust balance if you want to pay for it.</td></tr>
+    <tr><td>Boost Game</td><td>Takes back everything earned in that session.</td></tr>
+    <tr><td>Bonus Round</td><td>Takes back the winnings and returns the token.</td></tr>
+    <tr><td>Adjustment / cash out</td><td>Reverses it.</td></tr>
+  </table>
+  <p>The <b>parent mode home</b> also shows the balance, tokens, any owed chores, and a reminder if you haven’t made a backup in two weeks.</p>
+
+  <!-- 11 -->
+  <h2 id="progress"><span class="n">11</span>Maths progress</h2>
+  <p>Every question your child answers is logged, and parent mode turns the log into a simple picture. You can view the last 7 days, the last 30 days or all time.</p>
+  <ul>
+    <li><b>For each type:</b> % right in the end, % right <b>first go</b> (first try, no hint), the number of questions, average time per question, average time before they start typing, and their current level.</li>
+    <li><b>💪 Strongest</b> and <b>🌱 Needs practice</b> labels, once a type has at least 5 questions.</li>
+    <li><b>Trickiest right now:</b> the specific kinds they find hardest (e.g. “×7 table: 40% right”), useful for a bit of practice at the dinner table.</li>
+    <li><b>Question log:</b> every question, with the correct answer, everything they typed, how long they took, and whether they used a hint or a parent retry.</li>
+    <li><b>Export (CSV):</b> the whole log as a spreadsheet file, via the share sheet. You can save it to Files, AirDrop it or email it, e.g. to show a teacher.</li>
+  </ul>
+  <div class="callout tip"><p><b>Reading the numbers:</b> a big gap between “right” and “first go” means they get there with the hint. The method is sinking in but not automatic yet. A long “time to start typing” usually means they’re working it out in their head, which is fine.</p></div>
+
+  <!-- 12 -->
+  <h2 id="backup"><span class="n">12</span>Keeping data safe</h2>
+  <div class="callout warn">
+    <p><b>Everything is stored only on this phone.</b> There’s no cloud copy. If the phone is lost or replaced, or iOS clears website data, the balance and history are gone, unless you have a backup.</p>
+  </div>
+  <ul>
+    <li><b>Back up every week or two:</b> parent mode → Settings &amp; backup → <b>Back up now</b>. The share sheet opens. Choose <b>Save to Files</b> (iCloud Drive is ideal) or email it to yourself. Parent mode reminds you after 14 days.</li>
+    <li><b>Restore:</b> Settings &amp; backup → <b>Restore from a backup</b> → choose the file. Everything on the phone is replaced with the backup. Your current PIN is kept.</li>
+    <li><b>New phone:</b> install the app, then choose <b>Restore from a backup</b> on the first screen. The backup brings its PIN with it.</li>
+    <li><b>Installing to the home screen</b> (Getting started, step 1) makes iOS much less likely to clear the data.</li>
+  </ul>
+  <h3>Forgotten PIN</h3>
+  <p>The PIN can’t be recovered, because it’s never stored in readable form. Instead:</p>
+  <ol>
+    <li>Tap <b>Forgot PIN?</b> on the PIN screen and erase everything.</li>
+    <li>Choose <b>Set up</b> (not Restore) and pick a new PIN.</li>
+    <li>Go to parent mode → Settings &amp; backup → <b>Restore from a backup</b>. Restoring from inside parent mode keeps your new PIN, so you lose nothing that was backed up.</li>
+  </ol>
+  <p>After 5 wrong PIN attempts, PIN entry pauses for 30 seconds.</p>
+
+  <!-- 13 -->
+  <h2 id="tips"><span class="n">13</span>Tips for parents</h2>
+  <ul>
+    <li><b>Set pay you’re happy to honour.</b> Small amounts (50c–$2) work well, because then the Boost Game’s $5 and the Bonus Round’s $1 feel meaningful without taking over from chores.</li>
+    <li><b>Sit with them for the first purchase.</b> Let them type the price and work out the shortfall question themselves. Resist helping straight away and point them to 💡 Hint instead.</li>
+    <li><b>Let “Save up” be a win.</b> Celebrate the plan (“4 chores, you can do that this week!”), not just the purchase.</li>
+    <li><b>Talk about borrowing after it happens,</b> once the owed chore has been done for free. The lesson lands better then.</li>
+    <li><b>Mute at the shops:</b> the 🔊 button is on the main screen, the buying screens and the games.</li>
+    <li><b>Use the stats lightly.</b> Glance at “Trickiest right now” each week or so and practise one thing together. There’s no need to mention scores.</li>
+    <li><b>Keep it positive.</b> The app never scolds, so it works best when the grown-ups don’t either. If a chore was claimed but not done, undo it quietly and have a chat.</li>
+  </ul>
+
+  <!-- 14 -->
+  <h2 id="rules"><span class="n">14</span>All the rules at a glance</h2>
+  <table>
+    <tr><th>Rule</th><th>Value</th></tr>
+    <tr><td>Token earned per chore</td><td>1 ⭐ (including paid-back chores)</td></tr>
+    <tr><td>Daily / weekly chores reset</td><td>Midnight / Monday</td></tr>
+    <tr><td>Boost Game available when</td><td>Short by $5 or less, during a purchase</td></tr>
+    <tr><td>Boost Game pays</td><td>$1 per right answer, max $5 per purchase</td></tr>
+    <tr><td>Borrowing</td><td>Half the chore’s pay now, that chore unpaid later; max 2 owed</td></tr>
+    <tr><td>Bonus Round</td><td>1 ⭐, 10 questions, 10c each (max $1)</td></tr>
+    <tr><td>Timer</td><td>60 s per try; stops for good at the first digit typed</td></tr>
+    <tr><td>Tries per question</td><td>2 (hint shown on the second), plus parent retries</td></tr>
+    <tr><td>Level up / down</td><td>3 right first go in a row / 2 misses in a row (per type)</td></tr>
+    <tr><td>Strong / weak label</td><td>After 5+ questions of a type</td></tr>
+    <tr><td>Backup reminder</td><td>After 14 days</td></tr>
+    <tr><td>Wrong PIN pause</td><td>30 s after 5 wrong tries</td></tr>
+  </table>
+  <p class="muted small">Not included (yet): savings goals, interest, save/spend/give jars, more than one child, and syncing between devices.</p>
+
+  <a class="back-top" href="#">↑ Back to top</a>
+  <p class="center" style="margin-top:16px"><a href="./" class="btn primary">Back to Chore Chomp</a></p>
+</main>
+</body>
+</html>
