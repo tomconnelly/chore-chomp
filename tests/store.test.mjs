@@ -94,7 +94,7 @@ test('backup validation and migration', () => {
   assert.ok(S.validateBackup({ app: 'chore-chomp', state: { schema: 99, chores: [], transactions: [] } }));
   assert.equal(S.validateBackup({ app: 'chore-chomp', state: { chores: [], transactions: [] } }), null);
   const m = S.migrate({ chores: [], transactions: [], child: { name: 'G' } });
-  assert.deepEqual(m.owed, []);
+  assert.deepEqual(m.transactions, []);
   assert.equal(m.settings.muted, false);
   assert.equal(m.child.name, 'G');
 });

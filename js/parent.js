@@ -2,7 +2,7 @@
 import { app, registerScreen, go, render, commit, APP_VERSION } from './core.js';
 import {
   balance, tokens, formatMoney, parseMoney, FREQUENCIES, upsertChore, deleteChore, moveChore,
-  adjustBalance, recordCashOut, undoTx,
+  adjustBalance, recordCashOut, undoTx, owedCredits, owedCredit, creditRepaid,
 } from './store.js';
 import { hashPin, checkPin, backupBlob, backupFilename, shareOrDownload, readBackupFile, wipe } from './persist.js';
 import { esc, openSheet, closeSheet, confirmSheet, toast, pinPadHTML, bindPinPad } from './ui.js';
@@ -215,6 +215,7 @@ registerScreen('parent', (root) => {
       <div><small>${esc(s.child.name)}’s money</small><strong>${formatMoney(balance(s))}</strong></div>
       <div><small>Bonus tokens</small><strong>⭐ ${tokens(s)}</strong></div>
     </section>
+    ${owedHTML()}
     <div class="menu">
       <button class="menu-item" data-action="nav" data-to="parent-chores"><span>🧹</span>Chores<em>${s.chores.length}</em></button>
       <button class="menu-item" data-action="adjust"><span>➕</span>Adjust balance</button>
@@ -233,6 +234,20 @@ registerScreen('parent', (root) => {
     backup: doBackup,
   };
 });
+
+function owedHTML() {
+  const owed = owedCredits(app.state);
+  if (!owed.length) return '';
+  const chores = app.state.chores;
+  return `<section class="card owed-list">
+    <small class="muted">Owed chores (borrowed, ${owed.length} of 2)</small>
+    ${owed.map((t) => {
+      const c = chores.find((x) => x.id === t.choreId);
+      return `<p>${esc(c.emoji)} ${esc(c.name)}: borrowed ${formatMoney(t.amount)}</p>`;
+    }).join('')}
+    <p class="muted small">To cancel one, undo it in Transactions.</p>
+  </section>`;
+}
 
 function moneySheet({ title, intro, button, withDirection, onSave }) {
   const sheet = openSheet(
@@ -369,7 +384,8 @@ function editChore(chore) {
         render();
       },
       delete: async () => {
-        const ok = await confirmSheet({ title: `Delete “${chore.name}”?`, body: 'Money already earned from it stays in the history.', yes: 'Delete', danger: true });
+        const owedNote = owedCredit(app.state, chore.id) ? ' It’s currently <b>owed</b>: deleting it cancels that debt (she keeps the borrowed money).' : '';
+        const ok = await confirmSheet({ title: `Delete “${chore.name}”?`, body: `Money already earned from it stays in the history.${owedNote}`, yes: 'Delete', danger: true });
         if (!ok) return;
         deleteChore(app.state, chore.id);
         commit();
@@ -388,6 +404,17 @@ function txValue(t) {
   if (t.amount) parts.push(`${t.amount > 0 ? '+' : ''}${formatMoney(t.amount)}`);
   if (t.tokens) parts.push(`${t.tokens > 0 ? '+' : ''}${t.tokens} ⭐`);
   return parts.join(' · ') || '—';
+}
+
+function undoNote(t) {
+  if (t.type === 'chore' && t.repaysTx) return ' The chore becomes <b>owed</b> again.';
+  if (t.type === 'chore') return ' If the bonus token was already used, only the money comes back off.';
+  if (t.type === 'credit' && creditRepaid(app.state, t.id)) {
+    return ' She has <b>already done that chore for no pay</b>, so undoing takes the borrowed money back and she still won’t get paid for it. Use Adjust balance if you want to pay her.';
+  }
+  if (t.type === 'credit') return ' The chore will no longer be owed.';
+  if (t.type === 'purchase') return ' The money goes back into her balance.';
+  return '';
 }
 
 let txLimit = 50;
@@ -426,7 +453,7 @@ registerScreen('parent-tx', (root) => {
       const t = app.state.transactions.find((x) => x.id === el.dataset.id);
       const ok = await confirmSheet({
         title: `Undo “${t.label}”?`,
-        body: `This reverses <b>${txValue(t)}</b>.${t.type === 'chore' ? ' If the bonus token was already used, only the money comes back off.' : ''}`,
+        body: `This reverses <b>${txValue(t)}</b>.${undoNote(t)}`,
         yes: 'Undo it',
       });
       if (!ok) return;

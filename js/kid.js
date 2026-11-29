@@ -1,9 +1,11 @@
 // The child's screens: home, chore celebration, history.
 import { app, registerScreen, go, render, commit } from './core.js';
-import { balance, tokens, formatMoney, isChoreAvailable, completeChore, resetLabel, activeTx, dayKey } from './store.js';
+import { balance, tokens, formatMoney, isChoreAvailable, completeChore, resetLabel, activeTx, dayKey, owedCredit } from './store.js';
 import { mascotSVG, playMascot } from './mascot.js';
-import { sound, haptic, confetti, countUp, setMuted } from './fx.js';
+import { sound, haptic, countUp, setMuted } from './fx.js';
+import { celebrate, comingSoon } from './celebrate.js';
 import { esc, openSheet, closeSheet } from './ui.js';
+import './buy.js';
 import { unlockParent } from './parent.js';
 
 const PRAISE = ['Chomp! Yum!', 'Nom nom nom!', 'Delicious work!', 'Super job, NAME!', 'Yum, a chore snack!', 'You did it, NAME!'];
@@ -41,13 +43,15 @@ registerScreen('home', (root, params) => {
   const chores = s.chores
     .map((c) => {
       const avail = isChoreAvailable(s, c, now);
+      const owed = !!owedCredit(s, c.id);
+      let note = '';
+      if (!avail) note = `<small>✓ Done! ${resetLabel(c.freq)}</small>`;
+      else if (owed) note = '<small class="owed-note">Borrowed: no pay this time</small>';
       return `
-      <button class="chore ${avail ? '' : 'done'}" data-action="chore" data-id="${c.id}" ${avail ? '' : 'aria-disabled="true"'}>
+      <button class="chore ${avail ? '' : 'done'} ${owed ? 'owed' : ''}" data-action="chore" data-id="${c.id}" ${avail ? '' : 'aria-disabled="true"'}>
         <span class="chore-emoji">${esc(c.emoji || '⭐')}</span>
-        <span class="chore-name">${esc(c.name)}
-          ${avail ? '' : `<small>✓ Done! ${resetLabel(c.freq)}</small>`}
-        </span>
-        <span class="chore-pay">${formatMoney(c.pay)}</span>
+        <span class="chore-name">${esc(c.name)}${note}</span>
+        <span class="chore-pay">${owed ? '🤝 Owed' : formatMoney(c.pay)}</span>
       </button>`;
     })
     .join('');
@@ -94,22 +98,11 @@ registerScreen('home', (root, params) => {
       playMascot(el, 'happy', 900);
     },
     chore: (el) => askChoreDone(el),
-    buy: () => comingSoon('Buying things is coming in the next update!'),
+    buy: () => go('buy'),
     bonus: () => comingSoon('The bonus round is coming soon!'),
     history: () => go('history'),
   };
 });
-
-function comingSoon(msg) {
-  sound('gentle');
-  openSheet(`
-    <div class="center">
-      <div class="sheet-mascot">${mascotSVG('encourage')}</div>
-      <h2>Coming soon!</h2>
-      <p class="muted">${esc(msg)}</p>
-      <button class="btn primary wide" data-action="close-sheet">OK</button>
-    </div>`);
-}
 
 function askChoreDone(cardEl) {
   const chore = app.state.chores.find((c) => c.id === cardEl.dataset.id);
@@ -143,63 +136,19 @@ function askChoreDone(cardEl) {
 
 function celebrateChore(chore, cardEl) {
   const before = balance(app.state);
-  completeChore(app.state, chore.id);
+  const tx = completeChore(app.state, chore.id);
   commit();
-
-  const overlay = document.createElement('div');
-  overlay.className = 'celebrate';
-  overlay.innerHTML = `
-    <div class="celebrate-mascot">${mascotSVG()}</div>
-    <div class="celebrate-text">${esc(pick(PRAISE))}</div>
-    <div class="celebrate-gains">
-      <span class="gain money">+${formatMoney(chore.pay)}</span>
-      <span class="gain token">+1 ⭐</span>
-    </div>
-    <p class="tap-hint">Tap to keep going</p>`;
-  document.body.appendChild(overlay);
-
-  // The chore's emoji flies from its card into the monster's mouth.
-  const flyer = document.createElement('div');
-  flyer.className = 'flyer';
-  flyer.textContent = chore.emoji || '⭐';
-  const from = cardEl.querySelector('.chore-emoji').getBoundingClientRect();
-  flyer.style.left = `${from.left + from.width / 2}px`;
-  flyer.style.top = `${from.top + from.height / 2}px`;
-  document.body.appendChild(flyer);
-
-  // Force a layout so the transitions below start from the initial styles.
-  const mouth = overlay.querySelector('.m-mouth').getBoundingClientRect();
-  void flyer.offsetWidth;
-  overlay.classList.add('open');
-  const dx = mouth.left + mouth.width / 2 - (from.left + from.width / 2);
-  const dy = mouth.top + mouth.height / 2 - (from.top + from.height / 2);
-  flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.3) rotate(320deg)`;
-  flyer.style.opacity = '0';
-
-  const svg = overlay.querySelector('.mascot');
-  setTimeout(() => {
-    playMascot(svg, 'chomp', 700);
-    sound('chomp');
-    haptic([10, 60, 10, 60, 10]);
-  }, 450);
-  setTimeout(() => {
-    flyer.remove();
-    playMascot(svg, 'dance', 1800);
-    overlay.classList.add('gains');
-    sound('coin');
-    confetti({ y: 0.45 });
-  }, 1050);
-
-  let closed = false;
-  const close = () => {
-    if (closed) return;
-    closed = true;
-    overlay.classList.remove('open');
-    setTimeout(() => overlay.remove(), 300);
-    go('home', { fromBalance: before, tokenUp: true });
-  };
-  setTimeout(() => overlay.addEventListener('click', close), 900);
-  setTimeout(close, 4200);
+  const paidBack = !!tx.repaysTx;
+  celebrate({
+    text: paidBack ? 'You paid back your chore!' : pick(PRAISE),
+    gains: [
+      paidBack ? { text: 'Paid back ✅', kind: 'money' } : { text: `+${formatMoney(tx.amount)}`, kind: 'money' },
+      { text: '+1 ⭐', kind: 'token' },
+    ],
+    emoji: chore.emoji || '⭐',
+    fromEl: cardEl.querySelector('.chore-emoji'),
+    onClose: () => go('home', { fromBalance: before, tokenUp: true }),
+  });
 }
 
 // ---------- history ----------

@@ -35,7 +35,6 @@ export function emptyState() {
     pin: null, // { salt, hash, iterations }
     settings: { muted: false, lastBackupAt: null },
     chores: sampleChores(),
-    owed: [], // stage 2
     transactions: [],
     questionLog: [], // stage 3
     levels: {}, // stage 3
@@ -87,14 +86,17 @@ export function completeChore(state, choreId, now = new Date()) {
   const chore = state.chores.find((c) => c.id === choreId);
   if (!chore) throw new Error('Chore not found');
   if (!isChoreAvailable(state, chore, now)) throw new Error('Chore already done');
+  // A chore that was borrowed against pays nothing this time (it still earns a token).
+  const credit = owedCredit(state, chore.id);
   return addTx(state, {
     at: now.toISOString(),
     type: 'chore',
-    amount: chore.pay,
+    amount: credit ? 0 : chore.pay,
     tokens: 1,
     choreId: chore.id,
-    label: chore.name,
+    label: credit ? `${chore.name} (paid back)` : chore.name,
     emoji: chore.emoji,
+    ...(credit ? { repaysTx: credit.id } : {}),
   });
 }
 
@@ -111,6 +113,103 @@ export function undoTx(state, txId) {
   if (!tx || tx.undoneAt) return null;
   tx.undoneAt = new Date().toISOString();
   return tx;
+}
+
+// ---------- buying ----------
+
+export const MAX_OWED = 2;
+export const BOOST_LIMIT = 500; // the Boost Game can earn at most $5 per purchase
+
+export function purchase(state, cents, { label = 'Bought something', emoji = '🛍️' } = {}) {
+  if (!(cents > 0)) throw new Error('Price must be more than zero');
+  return addTx(state, { type: 'purchase', amount: -cents, label, emoji });
+}
+
+export function shortfall(state, price) {
+  return Math.max(0, price - balance(state));
+}
+
+// ---------- credit (borrowing against a future chore) ----------
+// A credit is "owed" until an active chore transaction repays it. Owed state is
+// derived from transactions, so undoing either side keeps everything consistent.
+// Credits for deleted chores are dropped (the debt is cancelled).
+
+export function owedCredits(state) {
+  const active = activeTx(state);
+  const repaid = new Set(active.filter((t) => t.repaysTx).map((t) => t.repaysTx));
+  const choreIds = new Set(state.chores.map((c) => c.id));
+  return active
+    .filter((t) => t.type === 'credit' && !repaid.has(t.id) && choreIds.has(t.choreId))
+    .sort((a, b) => a.at.localeCompare(b.at));
+}
+
+export function owedCredit(state, choreId) {
+  return owedCredits(state).find((t) => t.choreId === choreId) || null;
+}
+
+export function borrowAmount(chore) {
+  return Math.round(chore.pay / 2);
+}
+
+export function borrowSlots(state) {
+  return Math.max(0, MAX_OWED - owedCredits(state).length);
+}
+
+export function borrowableChores(state) {
+  if (!borrowSlots(state)) return [];
+  const owed = new Set(owedCredits(state).map((t) => t.choreId));
+  return state.chores.filter((c) => c.pay > 0 && !owed.has(c.id));
+}
+
+// The most she could get by borrowing on her best remaining chores.
+export function maxBorrow(state) {
+  return borrowableChores(state)
+    .map(borrowAmount)
+    .sort((a, b) => b - a)
+    .slice(0, borrowSlots(state))
+    .reduce((a, b) => a + b, 0);
+}
+
+export function borrow(state, choreId) {
+  const chore = borrowableChores(state).find((c) => c.id === choreId);
+  if (!chore) throw new Error('Can’t borrow on that chore');
+  return addTx(state, {
+    type: 'credit',
+    amount: borrowAmount(chore),
+    choreId: chore.id,
+    label: `Borrowed on ${chore.name}`,
+    emoji: '🤝',
+  });
+}
+
+export function creditRepaid(state, creditId) {
+  return activeTx(state).some((t) => t.repaysTx === creditId);
+}
+
+// What the purchase screen can offer for a given price. boostEarned is what the
+// Boost Game has already paid in this purchase session.
+export function purchaseOptions(state, price, boostEarned = 0) {
+  const short = shortfall(state, price);
+  const boostLeft = Math.max(0, BOOST_LIMIT - boostEarned);
+  const canBoost = short > 0 && short <= BOOST_LIMIT && boostLeft > 0;
+  // Borrowing is only worth offering if it (plus any boost still to come) could get her there.
+  const canBorrow = short > 0 && borrowSlots(state) > 0 && maxBorrow(state) + boostLeft >= short && maxBorrow(state) > 0;
+  return { short, canAfford: short === 0, canBoost, canBorrow };
+}
+
+// A concrete "save up" plan: cycle through the best-paying chores until the gap is covered.
+export function savePlan(state, short, limit = 30) {
+  const owed = new Set(owedCredits(state).map((t) => t.choreId));
+  const paying = state.chores.filter((c) => c.pay > 0 && !owed.has(c.id)).sort((a, b) => b.pay - a.pay);
+  if (!paying.length || short <= 0) return [];
+  const plan = [];
+  let total = 0;
+  for (let i = 0; total < short && plan.length < limit; i++) {
+    const c = paying[i % paying.length];
+    plan.push(c);
+    total += c.pay;
+  }
+  return plan;
 }
 
 // ---------- chore periods ----------
@@ -199,7 +298,6 @@ export function migrate(s) {
     child: { ...base.child, ...s.child },
     settings: { ...base.settings, ...s.settings },
     chores: Array.isArray(s.chores) ? s.chores : base.chores,
-    owed: s.owed || [],
     transactions: s.transactions || [],
     questionLog: s.questionLog || [],
     levels: s.levels || {},

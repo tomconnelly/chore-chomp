@@ -3,7 +3,7 @@ import { save } from './persist.js';
 import { setScreenActions, closeSheet, toast } from './ui.js';
 
 // Keep in step with VERSION in sw.js.
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 
 export const app = {
   state: null,
@@ -32,8 +32,10 @@ export function render() {
   if (!fn) return;
   setScreenActions({});
   root.dataset.screen = app.screen;
+  const screen = app.screen;
   const actions = fn(root, app.params) || {};
-  setScreenActions(actions);
+  // A screen may redirect (go) while rendering; the redirect has already set its own actions.
+  if (app.screen === screen) setScreenActions(actions);
 }
 
 // Save after every change. Warn loudly if the phone refused the write.

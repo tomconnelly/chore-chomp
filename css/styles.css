@@ -570,3 +570,79 @@ b { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- stage 2: buying & borrowing ---------- */
+
+.chore.owed { box-shadow: inset 0 0 0 2px var(--pink); background: #2e1a3a; }
+.chore.owed .chore-pay { background: linear-gradient(135deg, var(--pink), #a21caf); font-size: 16px; }
+.chore-name small.owed-note { color: var(--pink-l); }
+.chore.done.owed { box-shadow: none; }
+
+.gain.spend { background: linear-gradient(135deg, var(--pink), var(--purple)); }
+
+.btn.big { min-height: 64px; font-size: 22px; }
+
+.things { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 4px 0 12px; }
+.thing { aspect-ratio: 1; font-size: 24px; border-radius: 12px; background: var(--card); opacity: .55; transition: transform .12s, opacity .12s; }
+.thing.on { opacity: 1; background: var(--purple); transform: scale(1.12); box-shadow: 0 0 0 2px var(--pink-l); }
+
+.price-display {
+  text-align: center;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.price-display .dollar { color: var(--pink-l); margin-right: 2px; }
+.price-display .ghost { color: #ffffff30; }
+.numpad .key { height: 62px; }
+
+.buy-summary { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 14px; }
+.buy-mascot { width: 110px; }
+.buy-thing { font-size: 52px; line-height: 1; text-align: center; }
+.buy-price { font-size: 40px; font-weight: 700; }
+
+.progress { height: 26px; border-radius: 99px; background: var(--card2); overflow: hidden; box-shadow: inset 0 0 0 2px var(--line); }
+.progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink)); transition: width .6s cubic-bezier(.3, 1.3, .5, 1); }
+.progress-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 16px; margin: 6px 4px 0; }
+
+.big-msg { text-align: center; font-size: 26px; font-weight: 600; margin: 18px 0 12px; }
+.big-msg.small { font-size: 21px; margin-top: 0; }
+.big-msg b { color: var(--pink-l); }
+
+.option-list { display: grid; gap: 10px; }
+.option {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  transition: transform .12s;
+}
+.option:active { transform: scale(.97); }
+.option span { grid-row: 1 / 3; font-size: 38px; text-align: center; }
+.option b { font-size: 21px; }
+.option small { font-size: 15px; opacity: .85; }
+.option.boost { background: linear-gradient(145deg, #4f8ff8, #2c5fd6); }
+.option.borrow { background: linear-gradient(145deg, #f25fae, #c42e7f); }
+.option.save { background: linear-gradient(145deg, #9b6cf8, #6a3ad6); }
+
+.explain { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+.explain-mascot { width: 80px; flex: none; }
+.explain h2 { font-size: 21px; color: var(--pink-l); }
+.explain-eg { display: grid; gap: 2px; margin: 0; font-size: 16px; }
+.borrow-pay { background: linear-gradient(135deg, var(--pink), #a21caf); font-size: 16px; }
+
+.save-mascot { width: 160px; margin: 0 auto; }
+.plan { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 14px; }
+.plan span { font-size: 30px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--card); animation: pop-in .4s backwards cubic-bezier(.3, 1.6, .5, 1); }
+.plan span:nth-child(2) { animation-delay: .05s; } .plan span:nth-child(3) { animation-delay: .1s; }
+.plan span:nth-child(4) { animation-delay: .15s; } .plan span:nth-child(5) { animation-delay: .2s; }
+.plan span:nth-child(n+6) { animation-delay: .25s; }
+
+.owed-list { margin: 0 0 12px; }
+.owed-list p { margin: 4px 0 0; font-size: 16px; }

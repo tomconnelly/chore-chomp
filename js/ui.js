@@ -153,3 +153,47 @@ export function bindPinPad(root, onComplete) {
     },
   };
 }
+
+// ---------- number pad ----------
+// Big keypad for prices and answers. Keeps the typed value as a string.
+
+export function numPadHTML({ decimal = true } = {}) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', decimal ? '.' : '', '0', '⌫'];
+  return `<div class="keys numpad">
+    ${keys.map((k) => (k === '' ? '<span></span>' : `<button class="key" data-num-key="${k}" aria-label="${k === '⌫' ? 'Delete' : k === '.' ? 'Point' : k}">${k}</button>`)).join('')}
+  </div>`;
+}
+
+export function bindNumPad(root, { onChange, maxInt = 3, maxDec = 2 } = {}) {
+  let value = '';
+  root.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-num-key]')?.dataset.numKey;
+    if (!k) return;
+    const [int, dec] = value.split('.');
+    let next = value;
+    if (k === '⌫') next = value.slice(0, -1);
+    else if (k === '.') {
+      if (dec === undefined) next = (value || '0') + '.';
+    } else if (dec !== undefined) {
+      if (dec.length < maxDec) next = value + k;
+    } else if (int === '0') next = k;
+    else if (int.length < maxInt) next = value + k;
+    if (next === value) {
+      sound('nope');
+      return;
+    }
+    sound('tap');
+    haptic(5);
+    value = next;
+    onChange?.(value);
+  });
+  return {
+    get value() {
+      return value;
+    },
+    clear() {
+      value = '';
+      onChange?.(value);
+    },
+  };
+}
