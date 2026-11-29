@@ -44,6 +44,7 @@ export function startGame(config) {
     config,
     asked: 0,
     correct: 0,
+    results: [], // true/false per finished question, for progress dots
     recentTypes: [],
     q: null,
   };
@@ -219,6 +220,7 @@ function right() {
   const outcome = run.attempt === 1 && !entry.hintUsed ? 'first' : 'retry';
   const levelChange = q.level != null ? recordOutcome(app.state.levels, q.type, outcome) : 0;
   run.correct++;
+  run.results.push(true);
   run.config.onCorrect(run, q);
   finishEntry();
 
@@ -266,6 +268,7 @@ function moveOn() {
   if (!run) return;
   const { q } = run;
   if (q.level != null) recordOutcome(app.state.levels, q.type, 'miss');
+  run.results.push(false);
   finishEntry();
   toast(q.money ? `The answer was ${answerText(q)}` : `${q.big} = ${answerText(q)}`, 1800);
   run.missed = false;

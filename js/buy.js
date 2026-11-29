@@ -2,7 +2,7 @@
 import { app, registerScreen, go, commit } from './core.js';
 import {
   balance, formatMoney, parseMoney, purchase, purchaseOptions, borrowableChores, borrowAmount, borrow,
-  owedCredits, MAX_OWED, savePlan, startBoost, payBoost, BOOST_LIMIT, uid,
+  owedCredits, MAX_OWED, savePlan, startBoost, payGame, BOOST_LIMIT, uid,
 } from './store.js';
 import { realWorldQuestion } from './questions.js';
 import { startGame } from './game.js';
@@ -155,7 +155,7 @@ function playBoost() {
     firstQuestion: realWorldQuestion(session.price, balance(s), session.thing.emoji),
     rewardText: '+$1',
     onCorrect: () => {
-      payBoost(s, tx.id, 100);
+      payGame(s, tx.id, 100);
       session.boostEarned += 100;
       commit();
     },

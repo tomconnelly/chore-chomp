@@ -3,7 +3,8 @@ import { app, registerScreen, go, render, commit } from './core.js';
 import { balance, tokens, formatMoney, isChoreAvailable, completeChore, resetLabel, activeTx, dayKey, owedCredit } from './store.js';
 import { mascotSVG, playMascot } from './mascot.js';
 import { sound, haptic, countUp, setMuted } from './fx.js';
-import { celebrate, comingSoon } from './celebrate.js';
+import { celebrate } from './celebrate.js';
+import { openBonus } from './bonus.js';
 import { esc, openSheet, closeSheet } from './ui.js';
 import './buy.js';
 import { unlockParent } from './parent.js';
@@ -99,7 +100,7 @@ registerScreen('home', (root, params) => {
     },
     chore: (el) => askChoreDone(el),
     buy: () => go('buy'),
-    bonus: () => comingSoon('The bonus round is coming soon!'),
+    bonus: openBonus,
     history: () => go('history'),
   };
 });

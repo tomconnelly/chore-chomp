@@ -3,7 +3,7 @@ import { save } from './persist.js';
 import { setScreenActions, closeSheet, toast } from './ui.js';
 
 // Keep in step with VERSION in sw.js.
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 
 export const app = {
   state: null,

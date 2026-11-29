@@ -417,6 +417,7 @@ function undoNote(t) {
   if (t.type === 'credit') return ' The chore will no longer be owed.';
   if (t.type === 'purchase') return ' The money goes back into her balance.';
   if (t.type === 'boost') return ' This takes back everything she earned in that Boost Game.';
+  if (t.type === 'bonus') return ' This takes back what she won and gives the ⭐ token back.';
   return '';
 }
 

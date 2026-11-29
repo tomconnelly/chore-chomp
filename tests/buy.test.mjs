@@ -129,17 +129,32 @@ test('boost session: one transaction that grows, reversible as a whole', () => {
   const s = setup(300);
   const tx = S.startBoost(s, 'sess1');
   assert.equal(S.balance(s), 300);
-  S.payBoost(s, tx.id, 100);
-  S.payBoost(s, tx.id, 100);
+  S.payGame(s, tx.id, 100);
+  S.payGame(s, tx.id, 100);
   assert.equal(S.balance(s), 500);
   assert.equal(s.transactions.filter((t) => t.type === 'boost').length, 1);
   S.undoTx(s, tx.id);
   assert.equal(S.balance(s), 300);
-  assert.equal(S.payBoost(s, tx.id, 100), null, 'cannot pay into an undone session');
+  assert.equal(S.payGame(s, tx.id, 100), null, 'cannot pay into an undone session');
 });
 
 test('boost is no longer offered once $5 has been earned this purchase', () => {
   const s = setup(300);
   assert.equal(S.purchaseOptions(s, 700, 0).canBoost, true);
   assert.equal(S.purchaseOptions(s, 700, 500).canBoost, false);
+});
+
+test('bonus round spends a token; undo returns the token and the winnings', () => {
+  const s = setup();
+  assert.throws(() => S.startBonus(s, 'r0'), 'needs a token');
+  S.completeChore(s, 'dish');
+  S.completeChore(s, 'dish');
+  assert.equal(S.tokens(s), 2);
+  const round = S.startBonus(s, 'r1');
+  assert.equal(S.tokens(s), 1);
+  for (let i = 0; i < 7; i++) S.payGame(s, round.id, S.BONUS_REWARD);
+  assert.equal(S.balance(s), 200 + 70);
+  S.undoTx(s, round.id);
+  assert.equal(S.tokens(s), 2);
+  assert.equal(S.balance(s), 200);
 });

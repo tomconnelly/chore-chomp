@@ -131,9 +131,21 @@ export function startBoost(state, sessionId) {
   return addTx(state, { type: 'boost', amount: 0, label: 'Boost game', emoji: '⚡', sessionId });
 }
 
-export function payBoost(state, txId, cents) {
+// ---------- bonus round ----------
+
+export const BONUS_QUESTIONS = 10;
+export const BONUS_REWARD = 10; // 10c per right answer, so at most $1 a round
+
+// One transaction per round: spends a token, and its amount grows with each right answer.
+export function startBonus(state, sessionId) {
+  if (tokens(state) < 1) throw new Error('No bonus tokens');
+  return addTx(state, { type: 'bonus', amount: 0, tokens: -1, label: 'Bonus round', emoji: '⭐', sessionId });
+}
+
+// Adds winnings to a Boost Game or Bonus Round transaction.
+export function payGame(state, txId, cents) {
   const tx = state.transactions.find((t) => t.id === txId);
-  if (!tx || tx.type !== 'boost' || tx.undoneAt) return null;
+  if (!tx || !['boost', 'bonus'].includes(tx.type) || tx.undoneAt) return null;
   tx.amount += cents;
   return tx;
 }

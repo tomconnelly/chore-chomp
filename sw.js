@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release (keep in step with APP_VERSION in js/core.js).
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const CACHE = `chore-chomp-${VERSION}`;
 
 const FILES = [
@@ -18,6 +18,7 @@ const FILES = [
   'js/buy.js',
   'js/celebrate.js',
   'js/game.js',
+  'js/bonus.js',
   'js/questions.js',
   'js/parent.js',
   'fonts/fredoka-latin.woff2',
