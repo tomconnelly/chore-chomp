@@ -1,8 +1,8 @@
 // The child's screens: home, chore celebration, history.
-import { app, registerScreen, go, render, commit } from './core.js';
+import { app, registerScreen, go, commit, soundButtonHTML, toggleSound } from './core.js';
 import { balance, tokens, formatMoney, isChoreAvailable, completeChore, resetLabel, activeTx, dayKey, owedCredit } from './store.js';
 import { mascotSVG, playMascot } from './mascot.js';
-import { sound, haptic, countUp, setMuted } from './fx.js';
+import { sound, haptic, countUp } from './fx.js';
 import { celebrate } from './celebrate.js';
 import { openBonus } from './bonus.js';
 import { esc, openSheet, closeSheet } from './ui.js';
@@ -16,20 +16,11 @@ function pick(list) {
 }
 
 function topBar() {
-  const muted = app.state.settings.muted;
   return `
     <div class="topbar">
-      <button class="icon-btn" data-action="toggle-sound" aria-label="${muted ? 'Turn sound on' : 'Turn sound off'}">${muted ? '🔇' : '🔊'}</button>
+      ${soundButtonHTML()}
       <button class="icon-btn parent-btn" data-action="parent" aria-label="Parent mode">🔒</button>
     </div>`;
-}
-
-function toggleSound() {
-  app.state.settings.muted = !app.state.settings.muted;
-  setMuted(app.state.settings.muted);
-  commit();
-  render();
-  sound('tap');
 }
 
 // ---------- home ----------

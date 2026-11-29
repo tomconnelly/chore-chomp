@@ -4,7 +4,7 @@
 // Wrong or out of time → one more try with the hint shown. Missed again → no
 // money, move on (a parent can grant another try with the PIN). Every question
 // is logged, and adaptive levels are updated per question type.
-import { app, registerScreen, commit, go } from './core.js';
+import { app, registerScreen, commit, go, soundButtonHTML, toggleSound } from './core.js';
 import { uid } from './store.js';
 import { generate, pickType, levelOf, recordOutcome, checkAnswer, answerText, speechText, TYPE_NAMES } from './questions.js';
 import { mascotSVG, playMascot } from './mascot.js';
@@ -97,7 +97,7 @@ registerScreen('game', (root) => {
   const word = q.money;
   root.innerHTML = `
     <div class="game-top">
-      <button class="icon-btn" data-action="quit" aria-label="Stop">✕</button>
+      <div class="game-left"><button class="icon-btn" data-action="quit" aria-label="Stop">✕</button>${soundButtonHTML()}</div>
       <div class="game-progress">${run.config.progressHTML(run)}</div>
       <button class="icon-btn parent-btn" data-action="parent" aria-label="Grown-up">🔒</button>
     </div>
@@ -153,6 +153,7 @@ registerScreen('game', (root) => {
     read: () => readAloud(q),
     next: moveOn,
     quit: quit,
+    'toggle-sound': toggleSound,
     parent: parentMenu,
   };
 });
@@ -236,7 +237,10 @@ function right() {
   pop.hidden = false;
   el('.answer-box').classList.add('right');
   el('.game-progress').innerHTML = run.config.progressHTML(run);
-  if (levelChange > 0) setTimeout(() => toast(`⬆️ Level up: ${TYPE_NAMES[q.type]}!`), 600);
+  if (levelChange > 0) setTimeout(() => {
+    toast(`⬆️ Level up: ${TYPE_NAMES[q.type]}!`);
+    sound('levelup');
+  }, 600);
   setTimeout(() => {
     if (!run) return;
     run.busy = false;

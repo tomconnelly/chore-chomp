@@ -1,5 +1,5 @@
 // Bonus Round: spend 1 ⭐ token for 10 questions at 10c each (up to $1).
-import { app, go, commit } from './core.js';
+import { app, go, commit, soundButtonHTML } from './core.js';
 import { balance, tokens, formatMoney, startBonus, payGame, uid, BONUS_QUESTIONS, BONUS_REWARD } from './store.js';
 import { mascotSVG } from './mascot.js';
 import { sound } from './fx.js';
@@ -23,6 +23,7 @@ export function openBonus() {
   sound('tap');
   openSheet(
     `<div class="center">
+      <div class="sheet-corner">${soundButtonHTML()}</div>
       <div class="sheet-mascot">${mascotSVG('happy')}</div>
       <h2>Bonus round!</h2>
       <p class="bonus-rules"><span>⭐</span> Use 1 token</p>

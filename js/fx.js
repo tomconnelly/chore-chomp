@@ -48,6 +48,9 @@ const SOUNDS = {
     tone(392, 0, 0.22, { vol: 0.12 });
     tone(440, 0.18, 0.3, { vol: 0.12 });
   },
+  levelup: () => {
+    [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.07, 0.2, { type: 'square', vol: 0.05 }));
+  },
   nope: () => tone(220, 0, 0.15, { type: 'triangle', vol: 0.15, slideTo: 180 }),
 };
 

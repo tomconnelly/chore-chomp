@@ -1,5 +1,5 @@
 // Purchase flow: price → options (buy / boost / borrow / save up).
-import { app, registerScreen, go, commit } from './core.js';
+import { app, registerScreen, go, commit, soundButtonHTML, toggleSound } from './core.js';
 import {
   balance, formatMoney, parseMoney, purchase, purchaseOptions, borrowableChores, borrowAmount, borrow,
   owedCredits, MAX_OWED, savePlan, startBoost, payGame, BOOST_LIMIT, uid,
@@ -40,7 +40,7 @@ function leave(el) {
 registerScreen('buy', (root) => {
   session = { price: 0, thing: THINGS[THINGS.length - 1], boostEarned: 0 };
   root.innerHTML = `
-    <div class="screen-head">${back()}<h1>Buy something</h1><span></span></div>
+    <div class="screen-head">${back()}<h1>Buy something</h1>${soundButtonHTML()}</div>
     <p class="center muted">What is it?</p>
     <div class="things">
       ${THINGS.map((t, i) => `<button class="thing ${i === THINGS.length - 1 ? 'on' : ''}" data-action="thing" data-i="${i}" aria-label="${t.label}">${t.emoji}</button>`).join('')}
@@ -66,6 +66,7 @@ registerScreen('buy', (root) => {
 
   return {
     back: leave,
+    'toggle-sound': toggleSound,
     thing: (el) => {
       sound('tap');
       session.thing = THINGS[Number(el.dataset.i)];
@@ -105,7 +106,7 @@ registerScreen('buy-options', (root) => {
        </div>`;
 
   root.innerHTML = `
-    <div class="screen-head">${back('buy')}<h1>Buy something</h1><span></span></div>
+    <div class="screen-head">${back('buy')}<h1>Buy something</h1>${soundButtonHTML()}</div>
     <div class="buy-summary">
       <div class="buy-mascot">${mascotSVG(o.canAfford ? 'happy' : 'encourage')}</div>
       <div><div class="buy-thing">${thing.emoji}</div><div class="buy-price">${formatMoney(price)}</div></div>
@@ -117,6 +118,7 @@ registerScreen('buy-options', (root) => {
 
   return {
     back: leave,
+    'toggle-sound': toggleSound,
     buy: () => {
       const before = balance(s);
       purchase(s, price, { label: `Bought ${thing.label}`, emoji: thing.emoji });
@@ -184,7 +186,7 @@ registerScreen('buy-borrow', (root) => {
   const eg = chores.slice().sort((a, b) => b.pay - a.pay)[0];
 
   root.innerHTML = `
-    <div class="screen-head">${back('buy-options')}<h1>Borrow</h1><span></span></div>
+    <div class="screen-head">${back('buy-options')}<h1>Borrow</h1>${soundButtonHTML()}</div>
     <section class="explain">
       <div class="explain-mascot">${mascotSVG()}</div>
       <div>
@@ -207,6 +209,7 @@ registerScreen('buy-borrow', (root) => {
 
   return {
     back: leave,
+    'toggle-sound': toggleSound,
     pick: (el) => {
       const c = chores.find((x) => x.id === el.dataset.id);
       sound('tap');
@@ -247,7 +250,7 @@ registerScreen('buy-save', (root) => {
   sound('gentle');
 
   root.innerHTML = `
-    <div class="screen-head">${back('buy-options')}<h1>Save up</h1><span></span></div>
+    <div class="screen-head">${back('buy-options')}<h1>Save up</h1>${soundButtonHTML()}</div>
     <div class="save-up center">
       <div class="save-mascot">${mascotSVG('encourage')}</div>
       <p class="big-msg">You need <b>${formatMoney(short)}</b> more</p>
@@ -257,5 +260,5 @@ registerScreen('buy-save', (root) => {
         <p class="muted">You can do it, ${esc(s.child.name)}! 💪</p>` : '<p class="muted">Ask a grown-up to add some chores.</p>'}
       <button class="btn primary wide big" data-action="back" data-to="home">OK!</button>
     </div>`;
-  return { back: leave };
+  return { back: leave, 'toggle-sound': toggleSound };
 });

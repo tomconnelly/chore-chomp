@@ -17,6 +17,7 @@ export function celebrate({ text, gains = [], emoji = null, fromEl = null, onClo
     <p class="tap-hint">Tap to keep going</p>`;
   document.body.appendChild(overlay);
   const svg = overlay.querySelector('.mascot');
+  haptic(20); // iPhones only allow haptics during the tap itself, so buzz now
 
   let flyer = null;
   const from = fromEl?.getBoundingClientRect();
@@ -51,7 +52,6 @@ export function celebrate({ text, gains = [], emoji = null, fromEl = null, onClo
     playMascot(svg, 'dance', 1800);
     overlay.classList.add('gains');
     sound(gains.some((g) => g.kind === 'spend') ? 'tada' : 'coin');
-    if (!flyer) haptic(15);
     confetti({ y: 0.45 });
   }, flyer ? 1050 : 250);
 

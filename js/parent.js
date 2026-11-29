@@ -7,6 +7,8 @@ import {
 import { hashPin, checkPin, backupBlob, backupFilename, shareOrDownload, readBackupFile, wipe } from './persist.js';
 import { esc, openSheet, closeSheet, confirmSheet, toast, pinPadHTML, bindPinPad } from './ui.js';
 import { mascotSVG } from './mascot.js';
+import { questionStats, toCSV } from './stats.js';
+import { TYPES, levelOf, MAX_LEVEL } from './questions.js';
 import { sound, setMuted } from './fx.js';
 
 const BACKUP_DUE_DAYS = 14;
@@ -223,6 +225,7 @@ registerScreen('parent', (root) => {
       <button class="menu-item" data-action="adjust"><span>➕</span>Adjust balance</button>
       <button class="menu-item" data-action="cashout"><span>💵</span>Cash paid out</button>
       <button class="menu-item" data-action="nav" data-to="parent-tx"><span>🧾</span>Transactions &amp; undo</button>
+      <button class="menu-item" data-action="nav" data-to="parent-stats"><span>📊</span>Maths progress<em>${s.questionLog.length || ''}</em></button>
       <button class="menu-item" data-action="nav" data-to="parent-settings"><span>⚙️</span>Settings &amp; backup</button>
     </div>`;
   return {
@@ -469,6 +472,104 @@ registerScreen('parent-tx', (root) => {
   };
 });
 
+// ---------- maths progress ----------
+
+const PERIODS = [[7, 'Last 7 days'], [30, 'Last 30 days'], [0, 'All time']];
+let statsPeriod = 30;
+let logLimit = 30;
+
+const secsText = (ms) => (ms == null ? '–' : `${Math.round(ms / 1000)}s`);
+
+function typeCard(type, t, verdict) {
+  const lvl = levelOf(app.state.levels, type);
+  return `
+    <section class="card stat-card ${verdict || ''}">
+      <div class="stat-head">
+        <b>${esc(t.name)}</b>
+        ${verdict === 'strong' ? '<span class="tag good">💪 Strongest</span>' : verdict === 'weak' ? '<span class="tag warn">🌱 Needs practice</span>' : ''}
+      </div>
+      ${t.n ? `
+        <div class="bar"><span style="width:${t.pct}%"></span><i style="width:${t.firstPct}%"></i></div>
+        <div class="stat-nums">
+          <span><b>${t.pct}%</b> right</span>
+          <span><b>${t.firstPct}%</b> first go</span>
+          <span><b>${t.n}</b> questions</span>
+        </div>
+        <div class="stat-nums muted">
+          <span>Avg ${secsText(t.avgMs)} per question</span>
+          <span>${secsText(t.avgFirstKeyMs)} to start typing</span>
+          <span>Level ${lvl}/${MAX_LEVEL[type]}</span>
+        </div>
+        ${t.kinds.length > 1 ? `<div class="kinds">${t.kinds.map((k) => `<span>${esc(k.name)} <b>${k.pct}%</b> <small>(${k.n})</small></span>`).join('')}</div>` : ''}`
+      : `<p class="muted small">No questions yet. Level ${lvl}/${MAX_LEVEL[type]}.</p>`}
+    </section>`;
+}
+
+registerScreen('parent-stats', (root) => {
+  if (!guard()) return;
+  const log = app.state.questionLog;
+  const since = statsPeriod ? new Date(Date.now() - statsPeriod * 864e5).toISOString() : null;
+  const st = questionStats(log, since);
+  const recent = log.slice().sort((a, b) => b.at.localeCompare(a.at)).slice(0, logLimit);
+
+  root.innerHTML = `
+    ${head('Maths progress', 'parent')}
+    <div class="seg">
+      ${PERIODS.map(([d, label]) => `<button class="seg-btn ${d === statsPeriod ? 'on' : ''}" data-action="period" data-d="${d}">${label}</button>`).join('')}
+    </div>
+    ${st.total.n ? `
+      <section class="card summary">
+        <div><small>Questions</small><strong>${st.total.n}</strong></div>
+        <div><small>Right</small><strong>${st.total.pct}%</strong></div>
+      </section>
+      ${st.tricky.length ? `<section class="card tricky"><small class="muted">Trickiest right now</small>
+        ${st.tricky.map((k) => `<p>🌱 ${esc(k.name)}: ${k.pct}% right <small class="muted">(${k.n} questions)</small></p>`).join('')}</section>` : ''}`
+      : '<p class="muted center">No questions in this period yet.</p>'}
+    ${TYPES.map((t) => typeCard(t, st.byType[t], t === st.strongest ? 'strong' : t === st.weakest ? 'weak' : null)).join('')}
+    <p class="muted small">“First go” means right on the first try with no hint. Bars: light = right in the end, bright = first go.</p>
+    <button class="btn primary wide" data-action="csv" ${log.length ? '' : 'disabled'}>⬇️ Export question log (CSV)</button>
+
+    <h3 class="log-title">Question log</h3>
+    <div class="qlog">
+      ${recent.map((e) => `
+        <div class="qrow ${e.correct ? 'ok' : 'miss'}">
+          <div class="qrow-main">
+            <span class="qmark">${e.correct ? '✓' : e.quit ? '⏹' : '✗'}</span>
+            <div>
+              <b>${esc(e.question)}</b>
+              <small>Answer ${esc(e.answer)} · she typed ${e.answers.length ? esc(e.answers.join(', ')) : '–'}</small>
+              <small class="muted">${new Date(e.at).toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
+                · ${e.game === 'boost' ? 'Boost' : 'Bonus'} · start ${secsText(e.firstKeyMs)} · total ${secsText(e.totalMs)}
+                ${e.hintUsed ? ' · 💡 hint' : ''}${e.retryUsed ? ' · 🔁 parent retry' : ''}${e.quit ? ' · stopped' : ''}</small>
+            </div>
+          </div>
+        </div>`).join('') || '<p class="muted center">Nothing yet.</p>'}
+    </div>
+    ${log.length > logLimit ? '<button class="btn ghost wide" data-action="more">Show more</button>' : ''}`;
+
+  return {
+    nav: (el) => {
+      logLimit = 30;
+      nav(el);
+    },
+    period: (el) => {
+      statsPeriod = Number(el.dataset.d);
+      render();
+    },
+    more: () => {
+      logLimit += 50;
+      render();
+    },
+    csv: async () => {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      const name = `chore-chomp-questions-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.csv`;
+      const result = await shareOrDownload(new Blob([toCSV(log)], { type: 'text/csv' }), name);
+      if (result !== 'cancelled') toast('Question log exported');
+    },
+  };
+});
+
 // ---------- settings ----------
 
 async function doBackup() {
@@ -478,6 +579,11 @@ async function doBackup() {
   commit();
   toast('Backup saved 💾');
   render();
+}
+
+function dataSize() {
+  const kb = JSON.stringify(app.state).length / 1024;
+  return kb < 1024 ? `${Math.max(1, Math.round(kb))} KB` : `${(kb / 1024).toFixed(1)} MB`;
 }
 
 registerScreen('parent-settings', (root) => {
@@ -504,7 +610,7 @@ registerScreen('parent-settings', (root) => {
     <section class="card">
       <button class="menu-item danger-text" data-action="erase"><span>🧨</span>Erase everything</button>
     </section>
-    <p class="muted small center">Chore Chomp v${APP_VERSION}</p>`;
+    <p class="muted small center">Chore Chomp v${APP_VERSION} · ${dataSize()} saved on this phone</p>`;
   return {
     nav,
     'save-name': () => {
