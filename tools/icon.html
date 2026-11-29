@@ -1,0 +1,10 @@
+<!doctype html><html><head><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+body{background:radial-gradient(circle at 30% 20%,#3a2470,#14101f 75%);display:grid;place-items:center}
+#m{width:78vw;margin-top:4vw}
+</style></head><body><div id="m"></div>
+<script type="module">
+import { mascotSVG } from '../js/mascot.js';
+const el=document.getElementById('m'); el.innerHTML=mascotSVG().replace('class="mascot idle "','class="mascot"');
+el.querySelector('.m-mouth').setAttribute('transform','translate(0 110) scale(1 .5) translate(0 -110)');
+</script></body></html>
