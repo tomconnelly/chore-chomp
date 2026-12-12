@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release (keep in step with APP_VERSION in js/core.js).
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE = `chore-chomp-${VERSION}`;
 
 const FILES = [

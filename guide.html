@@ -68,8 +68,6 @@
       <li><a href="#start">Getting started</a></li>
       <li><a href="#chores">Chores &amp; tokens</a></li>
       <li><a href="#buying">Buying something</a></li>
-      <li><a href="#boost">The Boost Game</a></li>
-      <li><a href="#borrow">Borrowing</a></li>
       <li><a href="#bonus">The Bonus Round</a></li>
       <li><a href="#questions">How the maths works</a></li>
       <li><a href="#parent">Parent mode</a></li>
@@ -86,8 +84,7 @@
   <p>It’s built to teach a few things without lecturing:</p>
   <div class="purpose">
     <div><span>🧹</span><p><b>Money is earned.</b> Every dollar in the balance comes from a chore your child chose to do.</p></div>
-    <div><span>🛍️</span><p><b>Choices have trade-offs.</b> When something costs more than they have, they choose: earn it now with maths, borrow (at a cost), or save up.</p></div>
-    <div><span>🤝</span><p><b>Borrowing costs more than it gives.</b> Borrowing pays only <em>half</em> a chore now, and the chore is then done later for nothing. Children feel the cost of credit in a small, safe way.</p></div>
+    <div><span>🛍️</span><p><b>Choices have trade-offs.</b> When something costs more than they have, they make a plan to save up for it.</p></div>
     <div><span>🐷</span><p><b>Waiting is OK.</b> “Save up for it” shows how many chores the item will take, which turns a “no” into a plan.</p></div>
     <div><span>🧠</span><p><b>Maths is useful.</b> The questions use real money and strategies taught at school (make 10, skip counting, counting up for change). Hints teach the method rather than giving the answer.</p></div>
     <div><span>💜</span><p><b>Mistakes are safe.</b> No buzzers, no red crosses, no shaming. Chompy gives gentle encouragement and a tip, and there’s always a second try.</p></div>
@@ -144,45 +141,14 @@
     <div>Your child taps <b>Buy something</b>, picks what kind of thing it is (treat, toy, book, game…; this is optional) and types the price on a big number pad.</div>
     <div>A bar shows how much they have compared with the price.</div>
     <div><b>Enough money?</b> They tap <b>Buy it!</b>, Chompy celebrates, and the price comes off the balance.</div>
-    <div><b>Not enough?</b> They see “You need $X more” and the options below.</div>
+    <div><b>Not enough?</b> They see “You need $X more” and a 🐷 <b>Save up for it</b> button.</div>
   </div>
-  <table>
-    <tr><th>How short</th><th>Options offered</th></tr>
-    <tr><td>$5 or less</td><td>⚡ <a href="#boost">Boost Game</a> · 🤝 <a href="#borrow">Borrow</a> · 🐷 Save up</td></tr>
-    <tr><td>More than $5</td><td>🤝 Borrow · 🐷 Save up</td></tr>
-  </table>
   <ul>
-    <li><b>Borrow</b> only appears if borrowing (plus the Boost Game) could actually get them there, so they never borrow and still miss out.</li>
-    <li>Options can be combined. For example, if they’re $6 short they can borrow $1, which brings them within $5, and then play the Boost Game for the rest.</li>
     <li><b>Save up for it</b> shows the amount still needed and a picture of the chores it would take (“That’s about 4 chores!”), using the best-paying chores first.</li>
   </ul>
 
   <!-- 6 -->
-  <h2 id="boost"><span class="n">6</span>The Boost Game</h2>
-  <p>The Boost Game helps a child who is <b>nearly there</b> (no more than $5 short) earn the rest with maths. It’s only available during a purchase.</p>
-  <ul>
-    <li><b>The first question is always the real one:</b> “It costs $11. You have $8. How much more money do you need?” Working out their own shortfall is the most useful money skill of all.</li>
-    <li>After that come maths questions. <b>Each right answer earns $1</b>, up to <b>$5 per purchase</b>. The real-world question counts towards the $5.</li>
-    <li>It stops as soon as they have enough or reach $5. The $1 coins along the top fill up as they go.</li>
-    <li><b>The money they earn stays in their balance</b>, even if they decide not to buy the thing after all. They can stop at any time with ✕.</li>
-    <li>If they’re still short at the end, they’re offered Borrow or Save up.</li>
-  </ul>
-  <p>Each Boost Game is one entry in the transactions list, so you can undo a whole session in one go.</p>
-
-  <!-- 7 -->
-  <h2 id="borrow"><span class="n">7</span>Borrowing (credit)</h2>
-  <p>Borrowing lets a child get money now against a chore they’ll do later, and shows them why credit costs more than it’s worth.</p>
-  <ul>
-    <li>They pick a chore and get <b>half its pay now</b>. A $2 chore gives $1.</li>
-    <li>That chore becomes <b>owed</b>: it shows with a pink border and “Borrowed: no pay this time”.</li>
-    <li>When they next do an owed chore, they get <b>no money</b> for it (Chompy says “You paid back your chore!”). It still earns a ⭐ token. After that it pays normally again.</li>
-    <li>They can owe at most <b>2 chores at a time</b>, and only one borrow per chore. Chores that pay nothing can’t be borrowed against.</li>
-  </ul>
-  <div class="callout tip"><p><b>Talking point:</b> “You got $1, but you did a $2 chore for it. Was it worth it?” The screen says it kindly: <i>“Borrowing costs you half!”</i></p></div>
-  <p>To cancel a debt, undo the borrow in parent mode. Deleting an owed chore also cancels the debt, and your child keeps the borrowed money.</p>
-
-  <!-- 8 -->
-  <h2 id="bonus"><span class="n">8</span>The Bonus Round</h2>
+  <h2 id="bonus"><span class="n">6</span>The Bonus Round</h2>
   <p>The Bonus Round is maths practice for fun, any time, paid for with tokens from chores.</p>
   <ul>
     <li>It costs <b>1 ⭐ token</b> and has <b>10 questions</b>.</li>
@@ -192,8 +158,8 @@
   </ul>
   <p>The rewards are deliberately small. The Bonus Round is about practice and fun, not earning, so chores stay the main way to earn money.</p>
 
-  <!-- 9 -->
-  <h2 id="questions"><span class="n">9</span>How the maths works</h2>
+  <!-- 7 -->
+  <h2 id="questions"><span class="n">7</span>How the maths works</h2>
   <h3>Question types</h3>
   <table>
     <tr><th>Type</th><th>What it covers</th><th>Hint strategy</th></tr>
@@ -222,8 +188,8 @@
   </ul>
   <p>Entering the PIN here doesn’t leave parent mode open.</p>
 
-  <!-- 10 -->
-  <h2 id="parent"><span class="n">10</span>Parent mode</h2>
+  <!-- 8 -->
+  <h2 id="parent"><span class="n">8</span>Parent mode</h2>
   <p>To open parent mode, tap the faint 🔒 at the top right of the main screen and enter your PIN. It locks again when you tap <b>Done</b>, or as soon as you switch apps or lock the phone, so it’s safe to hand the phone back.</p>
   <table>
     <tr><th>Section</th><th>What you can do</th></tr>
@@ -238,17 +204,14 @@
   <table>
     <tr><th>Undo a…</th><th>Effect</th></tr>
     <tr><td>Chore</td><td>Takes the money and the token back. If the token was already spent, only the money comes back.</td></tr>
-    <tr><td>Paid-back chore</td><td>The chore becomes owed again.</td></tr>
     <tr><td>Purchase</td><td>Refunds the price into the balance.</td></tr>
-    <tr><td>Borrow</td><td>Takes the borrowed money back and cancels the debt. If the chore was already done for free, use Adjust balance if you want to pay for it.</td></tr>
-    <tr><td>Boost Game</td><td>Takes back everything earned in that session.</td></tr>
     <tr><td>Bonus Round</td><td>Takes back the winnings and returns the token.</td></tr>
     <tr><td>Adjustment / cash out</td><td>Reverses it.</td></tr>
   </table>
-  <p>The <b>parent mode home</b> also shows the balance, tokens, any owed chores, and a reminder if you haven’t made a backup in two weeks.</p>
+  <p>The <b>parent mode home</b> also shows the balance, tokens, and a reminder if you haven’t made a backup in two weeks.</p>
 
-  <!-- 11 -->
-  <h2 id="progress"><span class="n">11</span>Maths progress</h2>
+  <!-- 9 -->
+  <h2 id="progress"><span class="n">9</span>Maths progress</h2>
   <p>Every question your child answers is logged, and parent mode turns the log into a simple picture. You can view the last 7 days, the last 30 days or all time.</p>
   <ul>
     <li><b>For each type:</b> % right in the end, % right <b>first go</b> (first try, no hint), the number of questions, average time per question, average time before they start typing, and their current level.</li>
@@ -259,8 +222,8 @@
   </ul>
   <div class="callout tip"><p><b>Reading the numbers:</b> a big gap between “right” and “first go” means they get there with the hint. The method is sinking in but not automatic yet. A long “time to start typing” usually means they’re working it out in their head, which is fine.</p></div>
 
-  <!-- 12 -->
-  <h2 id="backup"><span class="n">12</span>Keeping data safe</h2>
+  <!-- 10 -->
+  <h2 id="backup"><span class="n">10</span>Keeping data safe</h2>
   <div class="callout warn">
     <p><b>Everything is stored only on this phone.</b> There’s no cloud copy. If the phone is lost or replaced, or iOS clears website data, the balance and history are gone, unless you have a backup.</p>
   </div>
@@ -279,27 +242,23 @@
   </ol>
   <p>After 5 wrong PIN attempts, PIN entry pauses for 30 seconds.</p>
 
-  <!-- 13 -->
-  <h2 id="tips"><span class="n">13</span>Tips for parents</h2>
+  <!-- 11 -->
+  <h2 id="tips"><span class="n">11</span>Tips for parents</h2>
   <ul>
-    <li><b>Set pay you’re happy to honour.</b> Small amounts (50c–$2) work well, because then the Boost Game’s $5 and the Bonus Round’s $1 feel meaningful without taking over from chores.</li>
-    <li><b>Sit with them for the first purchase.</b> Let them type the price and work out the shortfall question themselves. Resist helping straight away and point them to 💡 Hint instead.</li>
+    <li><b>Set pay you’re happy to honour.</b> Small amounts (50c–$2) work well, because then the Bonus Round’s $1 feels meaningful without taking over from chores.</li>
+    <li><b>Sit with them for the first purchase.</b> Let them pick the item and type the price themselves, and if they’re short, look at the save-up plan together.</li>
     <li><b>Let “Save up” be a win.</b> Celebrate the plan (“4 chores, you can do that this week!”), not just the purchase.</li>
-    <li><b>Talk about borrowing after it happens,</b> once the owed chore has been done for free. The lesson lands better then.</li>
     <li><b>Mute at the shops:</b> the 🔊 button is on the main screen, the buying screens and the games.</li>
     <li><b>Use the stats lightly.</b> Glance at “Trickiest right now” each week or so and practise one thing together. There’s no need to mention scores.</li>
     <li><b>Keep it positive.</b> The app never scolds, so it works best when the grown-ups don’t either. If a chore was claimed but not done, undo it quietly and have a chat.</li>
   </ul>
 
-  <!-- 14 -->
-  <h2 id="rules"><span class="n">14</span>All the rules at a glance</h2>
+  <!-- 12 -->
+  <h2 id="rules"><span class="n">12</span>All the rules at a glance</h2>
   <table>
     <tr><th>Rule</th><th>Value</th></tr>
-    <tr><td>Token earned per chore</td><td>1 ⭐ (including paid-back chores)</td></tr>
+    <tr><td>Token earned per chore</td><td>1 ⭐</td></tr>
     <tr><td>Daily / weekly chores reset</td><td>Midnight / Monday</td></tr>
-    <tr><td>Boost Game available when</td><td>Short by $5 or less, during a purchase</td></tr>
-    <tr><td>Boost Game pays</td><td>$1 per right answer, max $5 per purchase</td></tr>
-    <tr><td>Borrowing</td><td>Half the chore’s pay now, that chore unpaid later; max 2 owed</td></tr>
     <tr><td>Bonus Round</td><td>1 ⭐, 10 questions, 10c each (max $1)</td></tr>
     <tr><td>Timer</td><td>60 s per try; stops for good at the first digit typed</td></tr>
     <tr><td>Tries per question</td><td>2 (hint shown on the second), plus parent retries</td></tr>

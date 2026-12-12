@@ -1,6 +1,6 @@
 # Chore Chomp
 
-A chores and pocket-money web app for one child, with maths games (Boost Game during purchases, Bonus Round for tokens) and a parent view of maths progress. Mobile-first PWA, no backend: all data stays on the device (localStorage), with JSON backup/restore.
+A chores and pocket-money web app for one child, with a maths game (Bonus Round for tokens) and a parent view of maths progress. Mobile-first PWA, no backend: all data stays on the device (localStorage), with JSON backup/restore.
 
 Live: https://tomconnelly.github.io/chore-chomp/
 
@@ -18,7 +18,7 @@ Bump `APP_VERSION` in `js/core.js` **and** `VERSION` in `sw.js`, then push to `m
 
 - `js/store.js`: pure data logic (money in cents; balance and tokens derived from the transaction list)
 - `js/persist.js`: localStorage, PIN hashing (PBKDF2), backup files
-- `js/kid.js`: child's home and history · `js/buy.js`: buying, borrowing, save up, Boost Game · `js/bonus.js`: Bonus Round
+- `js/kid.js`: child's home and history · `js/buy.js`: buying, save up · `js/bonus.js`: Bonus Round
 - `js/questions.js`: question generators, hints, adaptive levels · `js/game.js`: shared question screen (timer, hints, retries, logging)
 - `js/stats.js`: question-log stats and CSV · `js/parent.js`: setup and parent mode
 - `js/mascot.js`, `js/fx.js`, `js/ui.js`: mascot SVG, sound/haptics/confetti, UI helpers
