@@ -4,7 +4,7 @@ import { setScreenActions, closeSheet, toast } from './ui.js';
 import { setMuted, sound } from './fx.js';
 
 // Keep in step with VERSION in sw.js.
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.2.1';
 
 export const app = {
   state: null,
